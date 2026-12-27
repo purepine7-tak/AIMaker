@@ -92,7 +92,18 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-
+<script>
+// Vimiumなどの拡張機能は、入力欄にフォーカスがある間はキーを横取りしない。
+// キャンバス内の見えない選択欄へフォーカスを移す。キー入力はキャンバスへ伝わる。
+addEventListener('DOMContentLoaded', () => {
+	const canvas = document.getElementById('canvas');
+	const keys = document.createElement('select');
+	keys.setAttribute('aria-label', 'ゲームの操作');
+	canvas.append(keys);
+	canvas.focus = () => keys.focus({ preventScroll: true });
+	canvas.addEventListener('focus', () => canvas.focus());
+});
+</script>
 	</head>
 	<body>
 		<canvas id="canvas">
